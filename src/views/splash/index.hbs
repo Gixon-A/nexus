@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>{{pageTitle}}</title>
+
+  <!--
+    =========================================================
+    CSS principal del splash
+    =========================================================
+    Esta vista ahora usa un layout horizontal:
+    - lado izquierdo: títulos + estado
+    - lado derecho: logo + progreso
+    - parte inferior: consola completa
+  -->
+  <link rel="stylesheet" href="/assets/css/pages/splash.css" />
+</head>
+<body>
+  <!--
+    =========================================================
+    Fondo visual tecnológico
+    =========================================================
+  -->
+  <div class="splash-bg" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-scanlines"></div>
+    <div class="bg-theme-wave"></div>
+  </div>
+
+  <!--
+    =========================================================
+    Contenedor principal
+    =========================================================
+  -->
+  <main class="splash-shell">
+    <section class="splash-card" aria-label="Pantalla de acceso seguro">
+      <div class="tech-corners" aria-hidden="true">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+      </div>
+
+      <!--
+        =======================================================
+        Layout horizontal principal
+        =======================================================
+        En escritorio:
+        - izquierda: textos y estado
+        - derecha: logo y barra
+        En móvil:
+        - se apila automáticamente
+      -->
+      <div class="splash-layout">
+        <!--
+          =====================================================
+          Columna izquierda
+          =====================================================
+        -->
+        <section class="splash-left">
+          <header class="splash-header">
+            <p class="eyebrow">NEXUS SECURITY GATE</p>
+
+            <h1>Inicializando entorno protegido</h1>
+
+            <p class="subtitle">
+              Preparando acceso seguro, validando integridad del sistema y
+              construyendo el puente de entrada a la plataforma.
+            </p>
+          </header>
+
+          <section class="status-panel" aria-live="polite">
+            <div class="status-row">
+              <span class="status-label">Estado actual</span>
+              <span class="status-code" id="statusCode">SECURE_INIT_00</span>
+            </div>
+
+            <div class="status-message" id="statusMessage">
+              Preparando sistema seguro...
+            </div>
+
+            <div class="status-hint" id="statusHint">
+              Cargando recursos visuales y verificando entorno de acceso.
+            </div>
+          </section>
+        </section>
+
+        <!--
+          =====================================================
+          Columna derecha
+          =====================================================
+        -->
+        <section class="splash-right">
+          <section class="logo-core" aria-label="Logo animado de NEXUS">
+            <div class="logo-rings" aria-hidden="true">
+              <span class="ring ring-1"></span>
+              <span class="ring ring-2"></span>
+              <span class="ring ring-3"></span>
+            </div>
+
+            <div class="logo-glow" aria-hidden="true"></div>
+
+            <div class="logo-wrap">
+              <img
+                src="/assets/img/nexus-logo.jpg"
+                alt="Logo NEXUS"
+                class="logo-image"
+              />
+            </div>
+
+            <div class="logo-scan" aria-hidden="true"></div>
+          </section>
+
+          <section class="progress-panel" aria-label="Progreso de carga">
+            <div class="progress-meta">
+              <span>Progreso de acceso</span>
+              <span id="progressText">0%</span>
+            </div>
+
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progressBar"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+              <div class="progress-glow"></div>
+            </div>
+
+            <div class="milestones">
+              <span>Escaneo</span>
+              <span>Integridad</span>
+              <span>Cifrado</span>
+              <span>Acceso</span>
+            </div>
+          </section>
+        </section>
+
+        <!--
+          =====================================================
+          Bloque inferior de consola
+          =====================================================
+        -->
+        <section class="console-panel splash-console" aria-label="Bitácora de carga">
+          <div class="console-line">
+            <span class="console-tag">SYS</span>
+            <span id="consoleLine1">Núcleo NEXUS en espera...</span>
+          </div>
+
+          <div class="console-line">
+            <span class="console-tag">AUTH</span>
+            <span id="consoleLine2">Sincronizando acceso protegido...</span>
+          </div>
+
+          <div class="console-line">
+            <span class="console-tag">NET</span>
+            <span id="consoleLine3">Estableciendo puente con el login...</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    =========================================================
+    Mensaje final animado
+    =========================================================
+  -->
+  <section class="final-message-overlay" id="finalMessageOverlay" aria-hidden="true">
+    <div class="final-message-card">
+      <div class="final-message-line"></div>
+
+      <p class="final-message-eyebrow">ACCESO AUTORIZADO</p>
+
+      <h2 class="final-message-title" id="finalMessageTitle">
+        Bienvenido a NEXUS
+      </h2>
+
+      <p class="final-message-text" id="finalMessageText">
+        Tu entorno seguro ha sido preparado correctamente.
+      </p>
+
+      <div class="final-message-loader">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <p class="final-message-redirect" id="finalMessageRedirect">
+        Redirigiendo al panel de acceso...
+      </p>
+    </div>
+  </section>
+
+  <script>
+    window.NEXUS_SPLASH = {
+      loginUrl: {{#if loginUrl}}"{{loginUrl}}"{{else}}"/login"{{/if}}
+    };
+  </script>
+
+  <script src="/assets/js/pages/splash.js"></script>
+</body>
+</html>

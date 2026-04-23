@@ -1,0 +1,37 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>{{title}}</title>
+
+  <!--
+    =========================================================
+    Script temprano del tema
+    =========================================================
+    Se ejecuta antes de pintar para evitar parpadeos entre
+    claro y oscuro cuando el usuario refresca.
+  -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('nexus-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : (systemDark ? 'dark' : 'light');
+
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  {{#if pageCss}}
+    <link rel="stylesheet" href="{{pageCss}}" />
+  {{/if}}
+</head>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+{{> head title=title pageCss="/assets/css/home.css"}}
+<body>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+
+  {{> topbar title="Home" viewModel=viewModel user=user}}
+  {{> sidebar}}
+
+  <div class="app-shell" id="appShell">
+    <main class="app-main">
+      <section class="hero-panel">
+        <div>
+          <p class="hero-panel__eyebrow">{{pageHeading}}</p>
+          <h1 class="hero-panel__title">{{viewModel.fullName}}</h1>
+          <p class="hero-panel__text">
+            {{pageSubtitle}}
+          </p>
+        </div>
+
+        <div class="hero-panel__actions">
+          <a class="btn btn--primary" href="/logout">Cerrar sesión</a>
+        </div>
+      </section>
+
+      <!--
+        =======================================================
+        Filtro automático
+        =======================================================
+        Ya no usamos botón "Aplicar".
+        Cuando cambia fecha o división, se envía solo.
+      -->
+      <section class="filter-card">
+        <p class="filter-title">Rango de consulta</p>
+
+        <form
+          id="metricsFilterForm"
+          class="filter-form"
+          method="get"
+          action="/home"
+          novalidate
+        >
+          <div class="filter-row">
+            <div class="group">
+              <label class="form-label" for="fromDate">Desde</label>
+              <input
+                id="fromDate"
+                type="date"
+                name="from"
+                class="form-control"
+                value="{{filterFrom}}"
+                data-auto-submit="1"
+                required
+              />
+            </div>
+
+            <div class="group">
+              <label class="form-label" for="toDate">Hasta</label>
+              <input
+                id="toDate"
+                type="date"
+                name="to"
+                class="form-control"
+                value="{{filterTo}}"
+                data-auto-submit="1"
+                required
+              />
+            </div>
+
+            {{#if isGerencia}}
+              <div class="group">
+                <label class="form-label" for="divisionId">División</label>
+                <select
+                  id="divisionId"
+                  name="divisionId"
+                  class="form-select"
+                  data-auto-submit="1"
+                >
+                  <option value="0">Todas</option>
+                  {{#each divisionOptions}}
+                    <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>
+                      {{this.name}}
+                    </option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            <div class="filter-actions">
+              <a class="btn btn--outline-dark" href="/home">Limpiar</a>
+            </div>
+          </div>
+
+          <div class="filter-help">
+            <span id="filterAutoNote" class="filter-auto-note">
+              Filtro automático activo
+            </span>
+            {{#if isGerencia}}
+              · Se actualiza automáticamente por rango y división.
+            {{else}}
+              · Se actualiza automáticamente por rango de fechas.
+            {{/if}}
+          </div>
+        </form>
+      </section>
+
+      <!--
+        =======================================================
+        Solo gráficos
+        =======================================================
+      -->
+      {{#if hasCards}}
+        <section class="{{cardsGridClass}}">
+          {{#each cards}}
+            <article
+              class="metric-card"
+              data-chart-id="{{this.chartId}}"
+              data-json-id="{{this.jsonId}}"
+            >
+              <div class="metric-head">
+                <div>
+                  <h4 class="metric-title">{{this.title}}</h4>
+                  <div class="metric-sub">Línea de tiempo semanal (%) — Jue → Mié</div>
+                </div>
+
+                <div class="metric-head__actions">
+                  <span class="metric-badge">{{this.band}}</span>
+
+                  <button
+                    type="button"
+                    class="btn btn--metric-print js-print-card"
+                    data-title="{{this.title}}"
+                    data-band="{{this.band}}"
+                    data-avg="{{this.avgFmt}}"
+                    data-best="{{this.bestFmt}}"
+                    data-worst="{{this.worstFmt}}"
+                    data-weeks="{{this.weeksCount}}"
+                    data-canvas="{{this.chartId}}"
+                  >
+                    Imprimir
+                  </button>
+                </div>
+              </div>
+
+              <div class="metric-body">
+                <div class="chart-area">
+                  <canvas id="{{this.chartId}}"></canvas>
+                </div>
+
+                <div class="chart-legend-bands">
+                  <span class="band-pill band-pill--inexistencia">0–20 INEXISTENCIA</span>
+                  <span class="band-pill band-pill--peligro">21–39 PELIGRO</span>
+                  <span class="band-pill band-pill--emergencia">40–69 EMERGENCIA</span>
+                  <span class="band-pill band-pill--normal">70–89 NORMAL</span>
+                  <span class="band-pill band-pill--afluencia">90–100 AFLUENCIA</span>
+                </div>
+
+                <div class="chart-foot">
+                  {{#if this.hasData}}
+                    Promedio: {{this.avgFmt}}% | Mejor: {{this.bestFmt}}% | Peor: {{this.worstFmt}}% | Semanas: {{this.weeksCount}}
+                  {{else}}
+                    Sin datos en el rango seleccionado.
+                  {{/if}}
+                </div>
+
+                <script type="application/json" id="{{this.jsonId}}">
+                  {{{this.chartJson}}}
+                </script>
+              </div>
+            </article>
+          {{/each}}
+        </section>
+      {{else}}
+        <section class="metrics-empty">
+          <h3>No hay datos para mostrar</h3>
+          <p>No se encontraron registros en el rango seleccionado.</p>
+        </section>
+      {{/if}}
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

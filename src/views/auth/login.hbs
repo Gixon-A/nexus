@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>{{title}}</title>
+
+  <!--
+    =========================================================
+    Script temprano del tema
+    =========================================================
+    Evita el parpadeo visual al refrescar.
+  -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('nexus-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : (systemDark ? 'dark' : 'light');
+
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/auth.css" />
+</head>
+<body>
+  <!--
+    =========================================================
+    Fondo global
+    =========================================================
+  -->
+  <div class="page-grid-bg" aria-hidden="true"></div>
+
+  <main class="login-page">
+    <section class="login-card" aria-label="Ingreso al sistema">
+      <!--
+        =======================================================
+        Columna visual izquierda
+        =======================================================
+      -->
+      <aside class="login-visual">
+        <div class="login-visual__overlay"></div>
+
+        <div class="login-visual__content">
+          <div class="login-visual__badge">BESTPC • NEXUS</div>
+
+          <h2 class="login-visual__title">
+            Plataforma segura de acceso
+          </h2>
+
+          <p class="login-visual__text">
+            Accede al sistema con una experiencia moderna, visualmente sólida y preparada para modo oscuro y claro.
+          </p>
+
+          <div class="login-visual__chips">
+            <span>Acceso seguro</span>
+            <span>Responsive</span>
+            <span>Dark / Light</span>
+          </div>
+        </div>
+      </aside>
+
+      <!--
+        =======================================================
+        Columna derecha del formulario
+        =======================================================
+      -->
+      <section class="login-form-panel">
+        <div class="login-toolbar">
+          <div class="brand-mini">
+            <img
+              src="/assets/img/nexus-logo.jpg"
+              alt="Logo NEXUS"
+              class="brand-mini__logo"
+            />
+
+            <div class="brand-mini__text">
+              <span class="brand-mini__eyebrow">NEXUS SECURITY GATE</span>
+              <strong>Ingreso al sistema</strong>
+            </div>
+          </div>
+
+          <!--
+            ===================================================
+            Botón de cambio de tema
+            ===================================================
+          -->
+          <button
+            type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-label="Cambiar tema"
+            title="Cambiar tema"
+          >
+            <span class="theme-toggle__icon" data-theme-icon>☀️</span>
+            <span class="theme-toggle__text" data-theme-text>Claro</span>
+          </button>
+        </div>
+
+        <div class="login-header">
+          <h1>NEXUS PLATAFORMA INTELIGENTE</h1>
+        </div>
+
+        {{#if error}}
+          <div class="alert alert--danger">{{error}}</div>
+        {{/if}}
+
+        <form id="loginForm" method="post" action="/auth/attempt" novalidate>
+          <div class="form-group">
+            <label for="cedula">Cédula</label>
+
+            <div class="input-wrap">
+              <span class="input-icon">#</span>
+              <input
+                id="cedula"
+                name="cedula"
+                type="text"
+                inputmode="numeric"
+                maxlength="10"
+                value="{{old.cedula}}"
+                placeholder="Ingrese su cédula"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <small>Solo números, máximo 10 dígitos.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+
+            <div class="input-wrap">
+              <span class="input-icon">•</span>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Ingrese su contraseña"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                id="togglePassword"
+                class="toggle-password"
+                aria-label="Mostrar u ocultar contraseña"
+                title="Mostrar u ocultar"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <button id="loginButton" class="btn btn--primary login-submit" type="submit">
+            Iniciar sesión
+          </button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

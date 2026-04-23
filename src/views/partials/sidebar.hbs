@@ -1,0 +1,128 @@
+<aside class="sidebar" id="sidebar">
+  <!--
+    =========================================================
+    Cabecera lateral
+    =========================================================
+  -->
+  <div class="sidebar__brand">
+    <img
+      src="/assets/img/nexus-logo.jpg"
+      alt="Logo NEXUS"
+      class="sidebar__brand-logo"
+    />
+
+    <div class="sidebar__brand-text">
+      <small>NEXUS</small>
+      <strong>Menú principal</strong>
+    </div>
+  </div>
+
+  <!--
+    =========================================================
+    Navegación
+    =========================================================
+    Estructura inspirada en tu sidebar PHP con:
+    - íconos
+    - submenús
+    - bloques por sección
+  -->
+  <nav class="sidebar__nav">
+    <ul class="sidebar__menu">
+      <!-- Reporte -->
+      <li class="sidebar__item has-sub is-open">
+        <button type="button" class="sidebar__link sidebar__toggle">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/report.svg" alt="Reporte" />
+          </span>
+          <span class="sidebar__label">Reporte</span>
+          <span class="sidebar__arrow"></span>
+        </button>
+
+        <ul class="sidebar__sub">
+          <li><a href="/home">Horario Plan</a></li>
+          <li><a href="/home">Histórico</a></li>
+          <li><a href="/home">Plan de batalla</a></li>
+          <li><a href="/home">Completado</a></li>
+        </ul>
+      </li>
+
+      <!-- Agencias -->
+      <li class="sidebar__item">
+        <a href="/home" class="sidebar__link">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/agencias.svg" alt="Agencias" />
+          </span>
+          <span class="sidebar__label">Agencias</span>
+        </a>
+      </li>
+
+      <!-- División -->
+      <li class="sidebar__item">
+        <a href="/home" class="sidebar__link">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/information-svgrepo-com.svg" alt="División" />
+          </span>
+          <span class="sidebar__label">División</span>
+        </a>
+      </li>
+
+      <!-- Planificación -->
+      <li class="sidebar__item has-sub">
+        <button type="button" class="sidebar__link sidebar__toggle">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/inspiration-svgrepo-com.svg" alt="Planificación" />
+          </span>
+          <span class="sidebar__label">Planificación</span>
+          <span class="sidebar__arrow"></span>
+        </button>
+
+        <ul class="sidebar__sub">
+          <li><a href="/home">Crear tarea</a></li>
+          <li><a href="/home">Mis pendientes</a></li>
+        </ul>
+      </li>
+
+      <!-- Usuarios -->
+      <li class="sidebar__item">
+        <a href="/home" class="sidebar__link">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/table-of-contents-svgrepo-com.svg" alt="Usuarios" />
+          </span>
+          <span class="sidebar__label">Usuarios</span>
+        </a>
+      </li>
+
+      <!-- Mantenimiento -->
+      <li class="sidebar__item has-sub">
+        <button type="button" class="sidebar__link sidebar__toggle">
+          <span class="sidebar__icon">
+            <img src="/assets/img/icons/set-up-svgrepo-com.svg" alt="Mantenimiento" />
+          </span>
+          <span class="sidebar__label">Mantenimiento</span>
+          <span class="sidebar__arrow"></span>
+        </button>
+
+        <ul class="sidebar__sub">
+          <li><a href="/home">Divisiones</a></li>
+          <li><a href="/home">Áreas</a></li>
+          <li><a href="/home">Cargos</a></li>
+          <li><a href="/home">Permisos</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!--
+    =========================================================
+    Footer del sidebar
+    =========================================================
+  -->
+  <div class="sidebar__footer">
+    <a href="/logout" class="sidebar__logout">
+      <img src="/assets/img/icons/logout.svg" alt="Salir" />
+      <span>Salir</span>
+    </a>
+  </div>
+</aside>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>

@@ -1,0 +1,65 @@
+<header class="topbar-fixed">
+  <!--
+    =========================================================
+    Lado izquierdo
+    =========================================================
+    Botón hamburguesa + logo
+  -->
+  <div class="topbar-fixed__left">
+    <button
+      type="button"
+      class="menu-btn"
+      id="menuToggle"
+      aria-label="Abrir o cerrar menú"
+      title="Abrir o cerrar menú"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!--
+    =========================================================
+    Lado derecho
+    =========================================================
+    Accesos rápidos + tema + usuario
+  -->
+  <div class="topbar-fixed__right">
+    <a href="/home" class="quick-link" title="Inicio">
+      <img src="/assets/img/icons/bar-chart-line.svg" alt="Inicio" />
+      <span>Inicio</span>
+    </a>
+
+    <a href="/home" class="quick-link" title="Calendario">
+      <img src="/assets/img/icons/calendario2.svg" alt="Calendario" />
+      <span>Calendario</span>
+    </a>
+
+    <a href="/home" class="quick-link" title="Actividades">
+      <img src="/assets/img/icons/actividades2.svg" alt="Actividades" />
+      <span>Actividades</span>
+    </a>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      data-theme-toggle
+      aria-label="Cambiar tema"
+      title="Cambiar tema"
+    >
+      <span class="theme-toggle__icon" data-theme-icon>☀️</span>
+      <span class="theme-toggle__text" data-theme-text>Claro</span>
+    </button>
+
+    <div class="user-chip">
+      <div class="user-chip__avatar">
+        {{#if user.nombres}}{{user.nombres.[0]}}{{else}}N{{/if}}
+      </div>
+      <div class="user-chip__text">
+        <strong>{{viewModel.fullName}}</strong>
+        <small>{{viewModel.roleLabel}}</small>
+      </div>
+    </div>
+  </div>
+</header>

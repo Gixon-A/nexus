@@ -1,0 +1,1152 @@
+/**
+ * =========================================================
+ * home.css
+ * =========================================================
+ * ¿Qué controla este archivo?
+ * - Header superior fijo (topbar)
+ * - Sidebar lateral tipo PHP
+ * - Área principal del home
+ * - Tarjeta hero del usuario
+ * - Filtro automático por fechas/división
+ * - Tarjetas de métricas con gráfica moderna
+ * - Responsive para escritorio, tablet y móvil
+ *
+ * IMPORTANTE:
+ * - Este CSS usa variables que vienen desde `theme.css`
+ * - Por eso debes cargar primero `theme.css`
+ * - Luego cargas este `home.css`
+ */
+
+/* =========================================================
+   TOPBAR FIJA
+   ========================================================= */
+
+/**
+ * Barra superior fija.
+ * Se mantiene arriba mientras el usuario navega.
+ */
+.topbar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+
+  height: 74px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 10px 20px;
+
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border-soft);
+  backdrop-filter: blur(16px);
+}
+
+/**
+ * Bloques izquierdo y derecho del topbar.
+ */
+.topbar-fixed__left,
+.topbar-fixed__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/**
+ * Botón hamburguesa del sidebar.
+ */
+.menu-btn {
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface-link);
+
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 0 12px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: var(--surface-link-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+/**
+ * Líneas internas del botón hamburguesa.
+ */
+.menu-btn span {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--text-main);
+}
+
+/**
+ * Enlace del logo.
+ */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/**
+ * Logo del topbar.
+ */
+.brand-link__logo {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/**
+ * Texto del branding.
+ */
+.brand-link__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-link__text small {
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brand-link__text strong {
+  color: var(--text-main);
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/**
+ * Links rápidos del topbar.
+ */
+.quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  color: var(--text-soft);
+  background: transparent;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.quick-link:hover {
+  background: var(--surface-link-hover);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.quick-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.quick-link span {
+  font-size: 0.9rem;
+}
+
+/**
+ * Botón de tema.
+ * Cambia entre claro y oscuro.
+ */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 126px;
+  height: 44px;
+  padding: 0 14px;
+
+  border-radius: 999px;
+  border: 1px solid var(--theme-toggle-border);
+  background: var(--theme-toggle-bg);
+  color: var(--text-main);
+
+  cursor: pointer;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.theme-toggle__icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.theme-toggle__text {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/**
+ * Chip visual del usuario autenticado.
+ */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 12px;
+  border-radius: 16px;
+
+  border: 1px solid var(--border-soft);
+  background: var(--surface-link);
+}
+
+.user-chip__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+.user-chip__text {
+  min-width: 0;
+}
+
+.user-chip__text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-chip__text small {
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   SIDEBAR LATERAL
+   ========================================================= */
+
+/**
+ * Sidebar fija debajo del topbar.
+ */
+.sidebar {
+  position: fixed;
+  top: 74px;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+
+  width: 290px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-soft);
+
+  padding: 18px 14px;
+  overflow-y: auto;
+
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
+}
+
+/**
+ * Sidebar colapsada en escritorio.
+ */
+.sidebar.sidebar--collapsed {
+  width: 90px;
+}
+
+/**
+ * Marca superior del sidebar.
+ */
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 10px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 14px;
+}
+
+.sidebar__brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidebar__brand-text {
+  min-width: 0;
+  transition:
+    opacity 0.2s ease,
+    width 0.2s ease;
+}
+
+.sidebar__brand-text small {
+  display: block;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar__brand-text strong {
+  display: block;
+  color: var(--text-main);
+}
+
+/**
+ * Menús y submenús.
+ */
+.sidebar__menu,
+.sidebar__sub {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar__menu {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar__item {
+  display: grid;
+  gap: 6px;
+}
+
+/**
+ * Link principal del sidebar.
+ */
+.sidebar__link {
+  width: 100%;
+  min-height: 50px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--surface-link);
+
+  text-align: left;
+  color: var(--text-soft);
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar__link:hover {
+  background: var(--surface-link-hover);
+  border-color: var(--border-soft);
+  color: var(--text-main);
+  transform: translateX(2px);
+}
+
+.sidebar__icon {
+  width: 22px;
+  height: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.sidebar__icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.sidebar__label {
+  min-width: 0;
+  flex: 1;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+/**
+ * Flecha del submenú.
+ */
+.sidebar__arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+/**
+ * Cuando un submenú está abierto.
+ */
+.has-sub.is-open > .sidebar__link .sidebar__arrow {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+/**
+ * Submenú interno.
+ */
+.sidebar__sub {
+  display: grid;
+  gap: 6px;
+  padding-left: 46px;
+
+  max-height: 0;
+  overflow: hidden;
+
+  transition: max-height 0.25s ease;
+}
+
+.has-sub.is-open > .sidebar__sub {
+  max-height: 320px;
+}
+
+.sidebar__sub a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 12px;
+
+  color: var(--text-muted);
+  background: transparent;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar__sub a:hover {
+  background: var(--surface-link-hover);
+  color: var(--text-main);
+}
+
+/**
+ * Footer inferior del sidebar.
+ */
+.sidebar__footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.sidebar__logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 50px;
+  padding: 10px 12px;
+
+  border-radius: 14px;
+  background: rgba(225, 29, 72, 0.10);
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  color: #fecaca;
+}
+
+.sidebar__logout img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/**
+ * Modo colapsado del sidebar en escritorio.
+ * Ocultamos textos y dejamos solo iconos.
+ */
+.sidebar.sidebar--collapsed .sidebar__brand-text,
+.sidebar.sidebar--collapsed .sidebar__label,
+.sidebar.sidebar--collapsed .sidebar__logout span,
+.sidebar.sidebar--collapsed .sidebar__arrow {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebar.sidebar--collapsed .sidebar__sub {
+  display: none;
+}
+
+.sidebar.sidebar--collapsed .sidebar__brand,
+.sidebar.sidebar--collapsed .sidebar__link,
+.sidebar.sidebar--collapsed .sidebar__logout {
+  justify-content: center;
+}
+
+/**
+ * Fondo oscuro cuando el sidebar se abre en móvil.
+ */
+.sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================================
+   SHELL PRINCIPAL
+   ========================================================= */
+
+/**
+ * Contenedor general del contenido a la derecha del sidebar.
+ */
+.app-shell {
+  position: relative;
+  z-index: 1;
+
+  min-height: 100vh;
+  padding-top: 74px;
+  padding-left: 290px;
+
+  transition: padding-left 0.25s ease;
+}
+
+/**
+ * Cuando el sidebar está colapsado.
+ */
+.app-shell.app-shell--collapsed {
+  padding-left: 90px;
+}
+
+/**
+ * Área interna principal.
+ */
+.app-main {
+  min-width: 0;
+  padding: 24px;
+}
+
+/* =========================================================
+   HERO PANEL
+   ========================================================= */
+
+/**
+ * Tarjeta superior de bienvenida.
+ */
+.hero-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 26px;
+  margin-bottom: 22px;
+
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+
+  background:
+    linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(37, 99, 235, 0.16)),
+    var(--surface-1);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-panel__eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hero-panel__title {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-main);
+}
+
+.hero-panel__text {
+  margin: 0;
+  max-width: 760px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.hero-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================================
+   FILTRO AUTOMÁTICO
+   ========================================================= */
+
+.filter-card {
+  background: var(--surface-1);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.filter-title {
+  margin: 0 0 8px;
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+/**
+ * Cuando el formulario se envía automático.
+ * Le damos una pequeña señal visual.
+ */
+.filter-form {
+  transition: opacity 0.18s ease;
+}
+
+.filter-form--loading {
+  opacity: 0.72;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.filter-row .group {
+  min-width: 160px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.form-control,
+.form-select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--text-main);
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 4px rgba(74, 194, 255, 0.10);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.btn--dark,
+.btn--outline-dark {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.btn--dark {
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  cursor: pointer;
+}
+
+.btn--outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  background: transparent;
+}
+
+.filter-help {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.filter-auto-note {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* =========================================================
+   GRÁFICOS FUTURISTAS / EMPRESARIALES
+   ========================================================= */
+
+/**
+ * Grid de tarjetas de métricas.
+ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/**
+ * Si es una sola tarjeta, sigue ocupando una columna.
+ */
+.metrics-grid.metrics-grid--single {
+  grid-template-columns: 1fr;
+}
+
+/**
+ * En escritorio medio, si hay varias tarjetas,
+ * dejamos dos columnas.
+ */
+@media (min-width: 768px) {
+  .metrics-grid:not(.metrics-grid--single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/**
+ * Tarjeta principal del gráfico.
+ */
+.metric-card {
+  background: var(--surface-1);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+
+  box-shadow: var(--shadow-soft);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px rgba(2, 6, 23, 0.14);
+  border-color: rgba(74, 194, 255, 0.30);
+}
+
+/**
+ * Header oscuro/tech del gráfico.
+ */
+.metric-head {
+  padding: 14px 16px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5, 11, 26, 0.98) 0%,
+      rgba(11, 32, 62, 0.96) 55%,
+      rgba(4, 58, 95, 0.92) 100%
+    );
+  color: #ffffff;
+  border-bottom: 2px solid rgba(98, 243, 255, 0.35);
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metric-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.metric-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.metric-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.88;
+}
+
+/**
+ * Badge del estado general.
+ */
+.metric-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.10);
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(98, 243, 255, 0.10);
+}
+
+/**
+ * Botón imprimir.
+ */
+.btn--metric-print {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/**
+ * Cuerpo del gráfico.
+ */
+.metric-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/**
+ * Caja del gráfico.
+ * Aquí se ve el estilo más tecnológico.
+ */
+.chart-area {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  min-height: 410px;
+
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at top left, rgba(74, 194, 255, 0.08), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(98, 243, 255, 0.05), transparent 26%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    var(--surface-2);
+}
+
+/**
+ * Cuadrícula decorativa sutil del fondo del chart.
+ */
+.chart-area::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(127, 142, 163, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 142, 163, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/**
+ * Capa decorativa superior.
+ */
+.chart-area::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(98, 243, 255, 0.06),
+      transparent 18%,
+      transparent 82%,
+      rgba(74, 194, 255, 0.04)
+    );
+  pointer-events: none;
+}
+
+/**
+ * Canvas real del chart.
+ */
+.chart-area canvas {
+  position: relative;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/**
+ * Leyenda visual de bandas debajo del gráfico.
+ */
+.chart-legend-bands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.band-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.10);
+}
+
+.band-pill--inexistencia {
+  background: rgba(225, 6, 0, 0.95);
+}
+
+.band-pill--peligro {
+  background: rgba(160, 0, 0, 0.95);
+}
+
+.band-pill--emergencia {
+  background: rgba(213, 207, 93, 0.95);
+  color: #111827;
+}
+
+.band-pill--normal {
+  background: rgba(4, 157, 191, 0.95);
+}
+
+.band-pill--afluencia {
+  background: rgba(2, 48, 89, 0.95);
+}
+
+/**
+ * Pie del gráfico.
+ */
+.chart-foot {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/**
+ * Estado cuando no hay datos.
+ */
+.metrics-empty {
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--surface-1);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.metrics-empty h3 {
+  margin: 0 0 8px;
+  color: var(--text-main);
+}
+
+.metrics-empty p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .quick-link span,
+  .user-chip__text {
+    display: none;
+  }
+
+  .theme-toggle {
+    min-width: 44px;
+    width: 44px;
+    padding: 0;
+  }
+
+  .theme-toggle__text {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar-fixed {
+    padding: 10px 14px;
+  }
+
+  .brand-link__text {
+    display: none;
+  }
+
+  .quick-link {
+    display: none;
+  }
+
+  .user-chip {
+    display: none;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 290px;
+  }
+
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+  }
+
+  .sidebar.sidebar--collapsed {
+    width: 290px;
+  }
+
+  .sidebar.sidebar--collapsed .sidebar__brand-text,
+  .sidebar.sidebar--collapsed .sidebar__label,
+  .sidebar.sidebar--collapsed .sidebar__logout span,
+  .sidebar.sidebar--collapsed .sidebar__arrow {
+    opacity: 1;
+    width: auto;
+  }
+
+  .sidebar.sidebar--collapsed .sidebar__sub {
+    display: grid;
+  }
+
+  .app-shell,
+  .app-shell.app-shell--collapsed {
+    padding-left: 0;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 74px 0 0 0;
+    z-index: 45;
+    background: rgba(2, 6, 23, 0.52);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    display: block;
+  }
+
+  .sidebar-backdrop.sidebar-backdrop--show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .filter-actions {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding: 18px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .metric-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metric-head__actions {
+    justify-content: flex-start;
+  }
+
+  .chart-area {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .hero-panel {
+    padding: 20px;
+  }
+
+  .hero-panel__title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,14 @@
+# Ignorar dependencias y compilados
+node_modules/
+dist/
+
+# Ignorar configuraciones y archivos sensibles
+.env
+
+# Ignorar archivos de configuración de compilación
+tsconfig.json
+tsconfig.build.json
+
+# Ignorar archivos de lock y package
+package-lock.json
+package.json
